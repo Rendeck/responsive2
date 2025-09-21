@@ -234,6 +234,7 @@
       footer h2 {
         color: #fff !important;
       }
+
       /* Teléfonos muy pequeños */
       @media (max-width: 576px) {
         body {
@@ -278,6 +279,80 @@
         }
         section {
           padding: 80px 40px;
+        }
+      }
+
+      /* NUEVOS BREAKPOINTS */
+      /* Dispositivos muy pequeños (teléfonos <360px) */
+      @media (max-width: 360px) {
+        body {
+          font-size: 12px;
+        }
+
+        nav {
+          padding: 8px;
+        }
+
+        nav a {
+          padding: 10px 12px;
+          font-size: 14px;
+        }
+
+        .factura-container {
+          padding: 20px;
+          margin: 100px 10px 40px 10px;
+        }
+
+        h2 {
+          font-size: 1.4rem;
+        }
+
+        input {
+          padding: 8px;
+        }
+
+        .btn-whatsapp {
+          font-size: 14px;
+          padding: 10px;
+        }
+      }
+
+      /* Pantallas muy grandes (>2000px) */
+      @media (min-width: 2000px) {
+        body {
+          font-size: 20px;
+        }
+
+        nav a {
+          padding: 16px 28px;
+          font-size: 18px;
+        }
+
+        .factura-container {
+          max-width: 600px;
+          padding: 50px;
+          margin: 180px auto 80px auto;
+        }
+
+        h2 {
+          font-size: 2.4rem;
+        }
+
+        input {
+          padding: 14px;
+        }
+
+        .btn-whatsapp {
+          font-size: 18px;
+          padding: 16px;
+        }
+
+        footer {
+          padding: 80px 40px;
+        }
+
+        .footer-logo img {
+          width: 200px;
         }
       }
     </style>
@@ -395,7 +470,6 @@
       const inputs = document.querySelectorAll("#facturaForm input");
       const btnEnviar = document.getElementById("btnEnviar");
 
-      // Función para validar cada input según su tipo
       function validarInput(input) {
         let valid = input.value.trim() !== "";
 
@@ -404,18 +478,17 @@
         }
 
         if (input.id === "telefono") {
-          valid = /^\d{10}$/.test(input.value.trim()); // 10 dígitos
+          valid = /^\d{10}$/.test(input.value.trim());
         }
 
         if (input.id === "rfc") {
-          // RFC genérico: 12-13 caracteres alfanuméricos, simplificado
           valid = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(
             input.value.trim().toUpperCase()
           );
         }
 
         if (input.id === "cp") {
-          valid = /^\d{5}$/.test(input.value.trim()); // 5 dígitos
+          valid = /^\d{5}$/.test(input.value.trim());
         }
 
         if (input.id === "cantidad") {
@@ -429,24 +502,20 @@
         return valid;
       }
 
-      // Actualiza el botón solo si todos los campos son válidos
       function actualizarBoton() {
         const todosValidos = Array.from(inputs).every(validarInput);
         if (todosValidos) btnEnviar.classList.add("show");
         else btnEnviar.classList.remove("show");
       }
 
-      // Manejo de la aparición de los campos siguientes
       inputs.forEach((input, index) => {
         input.addEventListener("input", () => {
           const esValido = validarInput(input);
 
-          // Solo mostrar siguiente campo si el actual es válido
           if (esValido && inputs[index + 1]) {
             inputs[index + 1].parentElement.classList.add("show");
           } else if (!esValido && inputs[index + 1]) {
             inputs[index + 1].parentElement.classList.remove("show");
-            // Ocultar todos los campos siguientes
             for (let i = index + 2; i < inputs.length; i++) {
               inputs[i].parentElement.classList.remove("show");
               inputs[i].classList.remove("success", "error");
