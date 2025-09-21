@@ -231,7 +231,55 @@
         color: #ddd;
       }
 
-      footer h2 { color:#fff !important; }
+      footer h2 {
+        color: #fff !important;
+      }
+      /* Teléfonos muy pequeños */
+      @media (max-width: 576px) {
+        body {
+          font-size: 14px;
+        }
+        nav {
+          flex-direction: column;
+          padding: 10px;
+        }
+        nav ul {
+          flex-direction: column;
+          gap: 8px;
+          width: 100%;
+          text-align: center;
+        }
+        section {
+          padding: 30px 15px;
+        }
+        h1,
+        h2 {
+          font-size: 1.6rem;
+        }
+      }
+
+      /* Tablets */
+      @media (max-width: 992px) {
+        body {
+          font-size: 15px;
+        }
+        .container {
+          padding: 0 15px;
+        }
+      }
+
+      /* Pantallas grandes */
+      @media (min-width: 1600px) {
+        .container {
+          max-width: 1500px;
+        }
+        body {
+          font-size: 18px;
+        }
+        section {
+          padding: 80px 40px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -302,7 +350,7 @@
     </main>
 
     <!-- FOOTER -->
-<footer>
+    <footer>
       <div class="footer-logo">
         <img
           src="https://eligehoyaepsicologos.com/img/Frame-4.png"
@@ -324,16 +372,23 @@
           target="_blank"
           ><i class="fab fa-youtube"></i
         ></a>
-        <a
-          href="https://www.tiktok.com/@eligehoyaepsiclog"
-          target="_blank"
+        <a href="https://www.tiktok.com/@eligehoyaepsiclog" target="_blank"
           ><i class="fab fa-tiktok"></i
         ></a>
-        <a href="https://www.doctoralia.com.mx/clinicas/psicologos-elige-hoy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Doctoralia"><i class="fa-solid fa-user-doctor"></i></a>
+        <a
+          href="https://www.doctoralia.com.mx/clinicas/psicologos-elige-hoy"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Doctoralia"
+          ><i class="fa-solid fa-user-doctor"></i
+        ></a>
       </div>
       <p><a href="./aviso.html">Aviso de privacidad</a></p>
       <p><a href="./politicas.html">Consulta Nuestras Políticas</a></p>
-      <p>Copyright 2025 Elige Hoy A.E. Psicólogos. Todos los derechos reservados.</p>
+      <p>
+        Copyright 2025 Elige Hoy A.E. Psicólogos. Todos los derechos reservados.
+      </p>
     </footer>
 
     <script>

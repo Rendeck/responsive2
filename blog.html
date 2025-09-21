@@ -236,6 +236,52 @@
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
         border-bottom: 1px solid rgba(255, 255, 255, 0.12); /* opcional */
       }
+      /* Teléfonos muy pequeños */
+      @media (max-width: 576px) {
+        body {
+          font-size: 14px;
+        }
+        nav {
+          flex-direction: column;
+          padding: 10px;
+        }
+        nav ul {
+          flex-direction: column;
+          gap: 8px;
+          width: 100%;
+          text-align: center;
+        }
+        section {
+          padding: 30px 15px;
+        }
+        h1,
+        h2 {
+          font-size: 1.6rem;
+        }
+      }
+
+      /* Tablets */
+      @media (max-width: 992px) {
+        body {
+          font-size: 15px;
+        }
+        .container {
+          padding: 0 15px;
+        }
+      }
+
+      /* Pantallas grandes */
+      @media (min-width: 1600px) {
+        .container {
+          max-width: 1500px;
+        }
+        body {
+          font-size: 18px;
+        }
+        section {
+          padding: 80px 40px;
+        }
+      }
     </style>
   </head>
   <body>
