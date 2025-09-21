@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitud de Factura - Elige Hoy</title>
+    <link rel="icon" href="img/elige_hoy.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --morado: #522c84;
+        --verde: #2cc965;
+        --texto: #222;
+        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.14);
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        color: var(--texto);
+        background: #f4f6f9;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* NAV */
+      nav {
+        background: #fff;
+        display: flex;
+        align-items: center;
+        padding: 10px 20px;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        box-shadow: var(--shadow-sm);
+        transition: 0.3s;
+      }
+      nav a {
+        color: #275f34;
+        text-decoration: none;
+        padding: 14px 20px;
+        display: inline-block;
+      }
+      nav a:hover {
+        background: var(--morado);
+        color: #fff;
+        border-radius: 8px;
+      }
+      .menu {
+        display: flex;
+        flex-grow: 1;
+        justify-content: center;
+      }
+      nav.nav-glass {
+        background: rgba(82, 44, 132, 0.65);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 6px 22px rgba(82, 44, 132, 0.18);
+      }
+      nav.nav-glass a {
+        color: #fff;
+      }
+      nav.nav-glass a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      /* FORMULARIO */
+      .factura-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(82, 44, 132, 0.5),
+          0 8px 24px rgba(0, 0, 0, 0.15);
+        margin: 120px auto 60px auto;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .factura-container:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 0 50px rgba(82, 44, 132, 0.7),
+          0 12px 32px rgba(0, 0, 0, 0.2);
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px auto;
+        animation: pulse 1.5s infinite;
+      }
+      h2 {
+        color: var(--morado);
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+        display: none; /* ocultos al inicio */
+        opacity: 0;
+        transition: opacity 0.4s ease-in-out;
+      }
+      .form-group.show {
+        display: block;
+        opacity: 1;
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+      }
+      input:focus {
+        border-color: var(--morado);
+        box-shadow: 0 0 5px rgba(82, 44, 132, 0.4);
+      }
+
+      /* VALIDACIÓN VISUAL */
+      input.error {
+        border: 2px solid red !important;
+        box-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+      }
+      input.success {
+        border: 2px solid var(--verde) !important;
+        box-shadow: 0 0 6px rgba(44, 201, 101, 0.4);
+      }
+
+      .btn-whatsapp {
+        background: #25d366;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: none; /* oculto hasta el final */
+      }
+      .btn-whatsapp.show {
+        display: flex;
+      }
+      .btn-whatsapp:hover {
+        background: #1ebc5a;
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .btn-whatsapp img {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--morado);
+        padding: 48px 20px;
+        text-align: center;
+        color: #fff;
+      }
+      footer h2 {
+        margin-bottom: 18px;
+      }
+      .footer-logo img {
+        width: 150px;
+        margin-bottom: 16px;
+      }
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin: 16px 0;
+      }
+      .social-icons a {
+        color: #fff;
+        font-size: 28px;
+      }
+      .social-icons a:hover {
+        color: #1db954;
+        transform: translateY(-2px);
+      }
+      footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: #ddd;
+      }
+
+      footer h2 { color:#fff !important; }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="menu">
+        <a href="index.html">Inicio</a>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+      <!-- FORMULARIO -->
+      <div class="factura-container">
+        <img src="img/elige_hoy.png" alt="Logo" class="logo" />
+        <h2>Solicitar Factura</h2>
+        <form id="facturaForm">
+          <div class="form-group show">
+            <label for="cliente">Nombre Del Paciente</label>
+            <input type="text" id="cliente" required />
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" required />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Número de teléfono</label>
+            <input type="tel" id="telefono" required />
+          </div>
+          <div class="form-group">
+            <label for="rfc">RFC</label>
+            <input type="text" id="rfc" required />
+          </div>
+          <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" required />
+          </div>
+          <div class="form-group">
+            <label for="cp">C.P.</label>
+            <input type="text" id="cp" required />
+          </div>
+          <div class="form-group">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" required />
+          </div>
+          <div class="form-group">
+            <label for="formaPago">Forma de Pago</label>
+            <input type="text" id="formaPago" required />
+          </div>
+          <div class="form-group">
+            <label for="usoCfdi">Uso del CFDI</label>
+            <input type="text" id="usoCfdi" required />
+          </div>
+          <div class="form-group">
+            <label for="regimenFiscal">Régimen Fiscal</label>
+            <input type="text" id="regimenFiscal" required />
+          </div>
+
+          <button type="submit" class="btn-whatsapp" id="btnEnviar">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+              alt="WhatsApp"
+            />
+            Solicitar por WhatsApp
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+<footer>
+      <div class="footer-logo">
+        <img
+          src="https://eligehoyaepsicologos.com/img/Frame-4.png"
+          alt="Logo"
+        />
+      </div>
+      <h2>Síguenos en redes sociales</h2>
+      <div class="social-icons">
+        <a
+          href="https://www.facebook.com/eligehoyarmoniaemocional/about/?_rdr"
+          target="_blank"
+          ><i class="fab fa-facebook"></i
+        ></a>
+        <a href="https://www.instagram.com/elige_hoy/" target="_blank"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a
+          href="https://www.youtube.com/@eligehoyaepsicologos8712/featured"
+          target="_blank"
+          ><i class="fab fa-youtube"></i
+        ></a>
+        <a
+          href="https://www.tiktok.com/@eligehoyaepsiclog"
+          target="_blank"
+          ><i class="fab fa-tiktok"></i
+        ></a>
+        <a href="https://www.doctoralia.com.mx/clinicas/psicologos-elige-hoy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Doctoralia"><i class="fa-solid fa-user-doctor"></i></a>
+      </div>
+      <p><a href="./aviso.html">Aviso de privacidad</a></p>
+      <p><a href="./politicas.html">Consulta Nuestras Políticas</a></p>
+      <p>Copyright 2025 Elige Hoy A.E. Psicólogos. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+      const inputs = document.querySelectorAll("#facturaForm input");
+      const btnEnviar = document.getElementById("btnEnviar");
+
+      // Función para validar cada input según su tipo
+      function validarInput(input) {
+        let valid = input.value.trim() !== "";
+
+        if (input.type === "email") {
+          valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        }
+
+        if (input.id === "telefono") {
+          valid = /^\d{10}$/.test(input.value.trim()); // 10 dígitos
+        }
+
+        if (input.id === "rfc") {
+          // RFC genérico: 12-13 caracteres alfanuméricos, simplificado
+          valid = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(
+            input.value.trim().toUpperCase()
+          );
+        }
+
+        if (input.id === "cp") {
+          valid = /^\d{5}$/.test(input.value.trim()); // 5 dígitos
+        }
+
+        if (input.id === "cantidad") {
+          valid = Number(input.value.trim()) > 0;
+        }
+
+        input.classList.remove("error", "success");
+        if (!valid) input.classList.add("error");
+        else input.classList.add("success");
+
+        return valid;
+      }
+
+      // Actualiza el botón solo si todos los campos son válidos
+      function actualizarBoton() {
+        const todosValidos = Array.from(inputs).every(validarInput);
+        if (todosValidos) btnEnviar.classList.add("show");
+        else btnEnviar.classList.remove("show");
+      }
+
+      // Manejo de la aparición de los campos siguientes
+      inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+          const esValido = validarInput(input);
+
+          // Solo mostrar siguiente campo si el actual es válido
+          if (esValido && inputs[index + 1]) {
+            inputs[index + 1].parentElement.classList.add("show");
+          } else if (!esValido && inputs[index + 1]) {
+            inputs[index + 1].parentElement.classList.remove("show");
+            // Ocultar todos los campos siguientes
+            for (let i = index + 2; i < inputs.length; i++) {
+              inputs[i].parentElement.classList.remove("show");
+              inputs[i].classList.remove("success", "error");
+              inputs[i].value = "";
+            }
+          }
+
+          actualizarBoton();
+        });
+      });
+
+      document
+        .getElementById("facturaForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const datos = {};
+          inputs.forEach((input) => {
+            datos[input.id] = input.value.trim();
+          });
+
+          const fecha = new Date();
+          const fechaStr = fecha.toLocaleDateString("es-MX", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          });
+          const horaStr = fecha.toLocaleTimeString("es-MX", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          const numeroSolicitud = `F-${fecha.getFullYear()}${
+            fecha.getMonth() + 1
+          }${fecha.getDate()}-${Math.floor(Math.random() * 9000 + 1000)}`;
+
+          const mensaje =
+            `* FACTURA ELECTRÓNICA - ELIGE HOY*\n` +
+            `─────────────────────────────\n` +
+            `* Número de Solicitud: ${numeroSolicitud}\n` +
+            `* Fecha: ${fechaStr}\n` +
+            `* Hora: ${horaStr}\n` +
+            `─────────────────────────────\n` +
+            `* Cliente: ${datos.cliente}\n` +
+            `* Correo: ${datos.correo}\n` +
+            `* Teléfono: ${datos.telefono}\n` +
+            `* RFC: ${datos.rfc}\n` +
+            `* Dirección: ${datos.direccion}\n` +
+            `* C.P.: ${datos.cp}\n` +
+            `* Cantidad: ${datos.cantidad}\n` +
+            `* Forma de Pago: ${datos.formaPago}\n` +
+            `* Uso del CFDI: ${datos.usoCfdi}\n` +
+            `* Régimen Fiscal: ${datos.regimenFiscal}\n` +
+            `─────────────────────────────\n` +
+            `* Detalle: Solicitud de factura correspondiente a los servicios recibidos.\n` +
+            `* Estado: Pendiente de emisión\n` +
+            `─────────────────────────────\n` +
+            `Gracias por confiar en Elige Hoy A.E. Psicólogos.`;
+
+          const numeroWhatsApp = "527291797345";
+          const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(
+            mensaje
+          )}`;
+          window.open(url, "_blank");
+        });
+    </script>
+  </body>
+</html>
